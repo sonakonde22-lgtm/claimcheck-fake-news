@@ -1,0 +1,60 @@
+# ClaimCheck - every path, parameter and business assumption lives here.
+# Change a value, re-run `python -m src.pipeline`, nothing else needs editing.
+
+project:
+  name: claimcheck-fake-news
+  random_seed: 42
+
+data:
+  # LIAR-PLUS (Alhindi, Petridis & Muresan, 2018), an extension of LIAR (Wang, 2017).
+  # Official author repository; licence: research use only.
+  base_url: https://raw.githubusercontent.com/Tariq60/LIAR-PLUS/master/dataset/tsv
+  files:
+    train: train2.tsv
+    val: val2.tsv
+    test: test2.tsv
+  raw_dir: data/raw
+  processed_dir: data/processed
+
+labels:
+  # PolitiFact's six-point scale collapsed into the triage target
+  # "likely false" (1) vs "likely true" (0), as in common LIAR practice.
+  likely_false: ["pants-fire", "false", "barely-true"]   # quoted: YAML would read false as a boolean
+  likely_true: ["half-true", "mostly-true", "true"]
+  order: ["pants-fire", "false", "barely-true", "half-true", "mostly-true", "true"]
+
+features:
+  tfidf_word: {ngram_range: [1, 2], min_df: 2, max_features: 40000, sublinear_tf: true}
+  tfidf_char: {ngram_range: [3, 5], min_df: 3, max_features: 40000, sublinear_tf: true}
+  top_contexts: 40        # most frequent venues kept, rest -> "other"
+  top_jobs: 40
+  top_states: 30
+  # Party is EXCLUDED from the deployed model (fairness decision, see report).
+  use_party: false
+
+models:
+  # selection rule: highest validation PR-AUC; a more complex model must beat the
+  # simpler one by at least `min_gain` to be preferred (Occam's razor).
+  min_gain: 0.01
+  logreg_C_grid: [0.25, 0.5, 1.0, 2.0, 4.0]
+  hgb: {max_iter: 300, learning_rate: 0.06, max_depth: 6, l2_regularization: 1.0}
+  svd_components: 120
+
+business:
+  # Illustrative fact-checking desk (documented in docs/ASSUMPTIONS.md)
+  claims_per_week: 250        # incoming claims worth considering
+  capacity_share: 0.20        # the desk can verify 20% of them (50 / week)
+  hours_per_check: 3.0        # researcher time per full fact-check
+  hourly_cost_eur: 45         # fully loaded researcher cost
+
+evaluation:
+  bootstrap_samples: 1000
+  cv_folds: 5
+
+tracking:
+  experiment_name: claimcheck-fake-news
+  tracking_uri: sqlite:///mlflow.db   # mlflow ui --backend-store-uri sqlite:///mlflow.db
+
+monitoring:
+  psi_alert: 0.25
+  oov_alert: 0.35            # share of words unseen in training

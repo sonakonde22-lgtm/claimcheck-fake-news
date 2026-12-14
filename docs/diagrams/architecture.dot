@@ -1,0 +1,21 @@
+digraph G {
+  rankdir=LR; nodesep=0.35; ranksep=0.5; pad=0.2;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#bbbbbb", fillcolor="#f7f7f7", margin="0.15,0.08"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#666666", fontcolor="#444444", arrowsize=0.7];
+  subgraph cluster_0 { label="Source"; fontname="DejaVu Sans Bold"; style=rounded; color="#dddddd";
+    src [label="LIAR-PLUS on GitHub\n12.8k PolitiFact verdicts\n(research licence)", fillcolor="#e3eefc"]; }
+  subgraph cluster_1 { label="1 · Ingestion"; fontname="DejaVu Sans Bold"; style=rounded; color="#dddddd";
+    ing [label="ingest.py\nrequests + retry\nSHA-256 manifest"]; }
+  subgraph cluster_2 { label="2 · Storage"; fontname="DejaVu Sans Bold"; style=rounded; color="#dddddd";
+    raw [label="data/raw/\nTSV, read-only", shape=cylinder]; proc [label="data/processed/\nParquet + speaker\ntrack record", shape=cylinder]; }
+  subgraph cluster_3 { label="3 · Processing"; fontname="DejaVu Sans Bold"; style=rounded; color="#dddddd";
+    cl [label="clean.py\nvalidation gate, dedupe,\ncross-split overlap,\nleak-free track record"]; fe [label="build_features.py\nTF-IDF words+chars,\nvenue/topic/job/state,\nhistory (fitted on train)"]; }
+  subgraph cluster_4 { label="4 · Modelling"; fontname="DejaVu Sans Bold"; style=rounded; color="#dddddd";
+    tr [label="train.py\nbaselines + challengers,\nselect on validation,\ntest once"]; ml [label="MLflow\n(SQLite)", shape=cylinder, fillcolor="#efe9fc"]; mdl [label="models/\nclaimcheck_model.joblib\n+ model_card.json", shape=cylinder, fillcolor="#efe9fc"]; }
+  subgraph cluster_5 { label="5 · Serving & monitoring"; fontname="DejaVu Sans Bold"; style=rounded; color="#dddddd";
+    app [label="Streamlit app\ncheck · queue · learn · insights", fillcolor="#e0f6f0"]; api [label="FastAPI\n/predict  /triage", fillcolor="#e0f6f0"]; dr [label="drift.py\nPSI, OOV, new speakers", fillcolor="#e0f6f0"]; }
+  desk [label="Fact-checking\ndesk", shape=ellipse, fillcolor="#fde2cf"]; cms [label="Newsroom CMS /\nchat bot", shape=ellipse, fillcolor="#fde2cf"];
+  src -> ing [label="HTTPS\non retrain"]; ing -> raw [label="3 TSV files"]; raw -> cl [label="rows"]; cl -> proc [label="Parquet"];
+  proc -> fe -> tr [label="feature matrix"]; tr -> ml [label="params, metrics,\nper run"]; tr -> mdl [label="released pipeline"];
+  mdl -> app; mdl -> api; mdl -> dr; app -> desk [label="ranked queue,\nweekly"]; cms -> api [label="claims,\nreal time"]; api -> cms [label="score +\nreasons"];
+}

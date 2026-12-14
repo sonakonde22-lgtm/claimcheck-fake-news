@@ -1,0 +1,17 @@
+digraph F {
+  rankdir=TB; nodesep=0.3; ranksep=0.26; pad=0.2;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#f7f7f7", color="#bbbbbb", width=4];
+  edge [color="#666666", arrowsize=0.7, fontname="DejaVu Sans", fontsize=9];
+  a [label="Download train / val / test (cached, SHA-256 logged)"];
+  b [label="Validate: 16 columns, ≥ 500 rows, ≤ 1% unknown labels", fillcolor="#e3eefc"];
+  d [label="Pass?", shape=diamond, width=1, fillcolor="#fff6dd"];
+  x [label="Stop: DataValidationError", fillcolor="#fde2e2", width=2.3];
+  c [label="Clean: drop invalid rows, dedupe IDs,\nremove claims repeated from an earlier split"];
+  t [label="Speaker track record from TRAINING labels only\n(out-of-fold for train rows)"];
+  e [label="Fit features + models on train; tune C on validation"];
+  s [label="Select by validation PR-AUC (simpler model wins near-ties)"];
+  f [label="Score the untouched test split ONCE; bootstrap 95% CIs;\nfairness by party; topic analysis", fillcolor="#efe9fc"];
+  g [label="Save model + thresholds; log runs to MLflow", fillcolor="#efe9fc"];
+  h [label="Drift + latency checks → figures → app & API", fillcolor="#e0f6f0"];
+  a -> b -> d; d -> x [label=" no"]; d -> c [label=" yes"]; c -> t -> e -> s -> f -> g -> h;
+}
