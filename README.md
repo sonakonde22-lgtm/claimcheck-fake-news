@@ -6,8 +6,6 @@
 |---|---|
 | Author | Sona Tumkur Nataraju (Student ID: GH1050773) |
 | Repository | `<https://github.com/YOUR-USERNAME/claimcheck-fake-news>` |
-| Video demonstration | `<VIDEO LINK>` |
-| Report | [`reports/M516_Project_Report.pdf`](reports/M516_Project_Report.pdf) |
 | Dataset (direct URL) | https://raw.githubusercontent.com/Tariq60/LIAR-PLUS/master/dataset/tsv/train2.tsv |
 
 ## Overview
