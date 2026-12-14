@@ -1,0 +1,8 @@
+{
+  "model_load_seconds": 0.17,
+  "single_claim_ms_median": 52.5,
+  "single_claim_ms_p95": 54.2,
+  "weekly_batch_claims": 250,
+  "weekly_batch_seconds": 0.02,
+  "retrain_minutes_full_pipeline": "about 4-5 (laptop, 2 cores)"
+}
