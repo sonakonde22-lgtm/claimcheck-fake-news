@@ -1,0 +1,7 @@
+file,url,bytes,sha256,fetched_utc
+train2.tsv,https://raw.githubusercontent.com/Tariq60/LIAR-PLUS/master/dataset/tsv/train2.tsv,6969842,63adafa9360f43788fb16499871ff7665143c554fc8a3cce1af846233ce53f07,2026-12-10T22:41:14+00:00
+val2.tsv,https://raw.githubusercontent.com/Tariq60/LIAR-PLUS/master/dataset/tsv/val2.tsv,863858,45fac5748e2da08898a4fda0cb02e4c107990a0111b4a6c3aed1956b38a309a2,2026-12-10T22:41:15+00:00
+test2.tsv,https://raw.githubusercontent.com/Tariq60/LIAR-PLUS/master/dataset/tsv/test2.tsv,869900,a374044e6f73700f749a1bdaf71174356e437c7e6f7ecd4feb52d2fa82820442,2026-12-10T22:41:15+00:00
+train2.tsv,https://raw.githubusercontent.com/Tariq60/LIAR-PLUS/master/dataset/tsv/train2.tsv,6969842,63adafa9360f43788fb16499871ff7665143c554fc8a3cce1af846233ce53f07,2026-12-14T19:16:36+00:00
+val2.tsv,https://raw.githubusercontent.com/Tariq60/LIAR-PLUS/master/dataset/tsv/val2.tsv,863858,45fac5748e2da08898a4fda0cb02e4c107990a0111b4a6c3aed1956b38a309a2,2026-12-14T19:16:37+00:00
+test2.tsv,https://raw.githubusercontent.com/Tariq60/LIAR-PLUS/master/dataset/tsv/test2.tsv,869900,a374044e6f73700f749a1bdaf71174356e437c7e6f7ecd4feb52d2fa82820442,2026-12-14T19:16:37+00:00
