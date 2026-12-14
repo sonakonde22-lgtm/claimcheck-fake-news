@@ -5,7 +5,8 @@
 | | |
 |---|---|
 | Author | Sona Tumkur Nataraju (Student ID: GH1050773) |
-| Repository | `<https://github.com/YOUR-USERNAME/claimcheck-fake-news>` |
+| Repository | https://github.com/sonakonde22-lgtm/claimcheck-fake-news |
+| Video demonstration | `<VIDEO LINK – add after uploading the video>` |
 | Dataset (direct URL) | https://raw.githubusercontent.com/Tariq60/LIAR-PLUS/master/dataset/tsv/train2.tsv |
 
 ## Overview
@@ -15,7 +16,7 @@ so that a fact-checking desk that can verify only 1 in 5 incoming claims checks 
 Researchers still decide every verdict.
 
 **Status:** complete MVP. Pipeline, released model, web app, REST API, tests, monitoring and documentation
-are done. Next step: an 8-week pilot with a fact-checking desk (see report, Section 6).
+are done. Next step: an 8-week pilot with a fact-checking desk (see [`weeks/week07_evaluation`](weeks/week07_evaluation/README.md)).
 
 * **Web app** (Streamlit): check a claim · weekly triage queue · "can you beat the model?" teaching mode · model insights
 * **REST API** (FastAPI): `/predict` and `/triage` for a newsroom CMS or chat bot
@@ -32,7 +33,19 @@ are done. Next step: an 8-week pilot with a fact-checking desk (see report, Sect
 
 For a desk that checks 50 of 250 claims a week, this means about **35 false claims found instead of 22**.
 6-class accuracy 27.7% vs 27.4% for the best model in the LIAR paper (Wang, 2017).
-The leakage audit, fairness check and limitations are in the report and [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md).
+The leakage audit, fairness check and limitations are in [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) and [`weeks/week07_evaluation`](weeks/week07_evaluation/README.md).
+
+## Screenshots
+
+| Check a claim | Weekly triage queue |
+|---|---|
+| ![Check a claim](reports/figures/screen_app_check.png) | ![Triage queue](reports/figures/screen_app_queue.png) |
+
+| Main result: share of false claims in the check queue | System architecture |
+|---|---|
+| ![Capacity curve](reports/figures/fig_capacity_curve.png) | ![Architecture](reports/figures/fig_architecture.png) |
+
+All figures and screenshots: [`reports/figures/`](reports/figures/). Numbers behind them: [`reports/results/`](reports/results/).
 
 ## Setup & data
 
@@ -127,7 +140,7 @@ The work follows the module sessions; each week's in-class activities are answer
 ├── notebooks/                   00_run_project.ipynb (run everything) · 01_eda.ipynb (exploration)
 ├── weeks/                       week-by-week deliverables
 ├── docs/                        how-to-run, model card, data dictionary, assumptions, runbook, change log, video script
-├── reports/                     report (docx/pdf), figures, results
+├── reports/                     figures/ (charts, diagrams, screenshots) · results/ (metric tables)
 └── tools/                       screenshots, weekly Git history script
 ```
 

@@ -111,13 +111,12 @@ git remote add origin https://github.com/<you>/claimcheck-fake-news.git
 git branch -M main
 git push -u origin main --tags
 ```
-Create the empty repository on github.com first (no README). Put the link on the report's title page.
+Create the empty repository on github.com first (no README). Put the link in the README's top table and in your report.
 
-## 10. Update the report
+## 10. Final links
 
-Open `reports/M516_Project_Report.docx`, replace the yellow placeholders (name, ID, GitHub link, video
-link, date), then *File → Save as → PDF*. If your results differ (e.g. different package versions),
-update the numbers from `reports/results/test_results.csv`.
+Before the final push, fill in the **Video demonstration** row in the README's top table, commit and push.
+Do not change the repository after the submission deadline.
 
 ## Troubleshooting
 
